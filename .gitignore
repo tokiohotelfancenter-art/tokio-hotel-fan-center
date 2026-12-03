@@ -8,13 +8,8 @@ assets/musique/*
 data/
 # photos privées
 assets/galerie/prive/
-# photos du groupe qui ne sont pas sous licence libre (gardées seulement sur l'ordinateur)
-assets/galerie/photo-*.jpg
-assets/galerie/images.jpeg
+# fan art d'un·e autre artiste (@pixelcharacterswx), seulement une image de référence pour le jeu
 assets/galerie/728bedbd2f7a93e0a1293885343c697b.jpg
-assets/fond-groupe.jpeg
-assets/fond-monsun.jpg
-assets/chat-aucune-demande.jpg
 # fichiers temporaires / système
 url
 _t.html

@@ -73,6 +73,6 @@ Tout se règle dans **`js/config.js`** :
 
 Pour des raisons de droits d'auteur et de vie privée, ce dépôt ne contient **pas** :
 les musiques MP3 (`assets/musique/`), les données du site (`data/` : comptes, posts, messages),
-les photos privées et les photos du groupe qui ne sont pas sous licence libre.
+ni les photos privées.
 Les photos de `assets/galerie/commons/` viennent de Wikimedia Commons (licences libres,
 auteur et licence affichés dans la galerie).
