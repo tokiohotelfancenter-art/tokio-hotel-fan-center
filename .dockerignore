@@ -1,0 +1,7 @@
+# jamais en ligne : les MP3 (droits d'auteur), les données locales, les fichiers de test
+assets/musique
+data
+_t.html
+*.log
+.DS_Store
+assets/galerie/prive

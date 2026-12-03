@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokio Hotel Fan Center 2007</title>
+<meta name="description" content="Fan Center non officiel de Tokio Hotel — édition 2007 : news, lecteur, livre d'or et galerie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Permanent+Marker&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=139">
+<!-- application installable (ordinateur et téléphone) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TH Fan Center">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2d55' d='M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 22 12 18.3 5.8 22l1.7-7.9L2 9.3l7.1-.4z'/%3E%3C/svg%3E">
+</head>
+<body data-skin="blackstar">
+
+<!-- ÉCRAN 1280×800 (mis à l'échelle) -->
+<div class="stage" id="stage">
+
+<!-- FOND -->
+<div class="desktop" id="desktop">
+  <div class="desktop-bg" id="desktopBg"></div>
+
+  <!-- Icône bureau (visible quand la fenêtre est fermée) -->
+  <button class="desk-icon" id="deskIcon" hidden>
+    <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 22 12 18.3 5.8 22l1.7-7.9L2 9.3l7.1-.4z"/></svg>
+    <span>TH Fan Center</span>
+  </button>
+
+  <!-- FENÊTRE PRINCIPALE -->
+  <div class="window" id="win" role="application" aria-label="Tokio Hotel Fan Center">
+
+    <div class="titlebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 22 12 18.3 5.8 22l1.7-7.9L2 9.3l7.1-.4z"/></svg>
+      <h1 class="titlebar-text">Tokio Hotel Fan Center v2.0 — édition 2007</h1>
+      <button class="btn tb-btn" id="btnMin" aria-label="Réduire">_</button>
+      <button class="btn tb-btn" id="btnMax" aria-label="Agrandir">□</button>
+      <button class="btn tb-btn tb-close" id="btnClose" aria-label="Fermer">✕</button>
+    </div>
+
+    <nav class="menubar" aria-label="Menus">
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>F</u>ichier</button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitem" data-action="tab" data-tab="accueil">Accueil</button>
+          <button role="menuitem" data-action="account" id="miAccount">👤 Mon compte</button>
+          <button role="menuitem" data-action="close">Fermer la fenêtre</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>É</u>dition</button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitem" data-action="clear-guestbook">Vider mon livre d'or</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>A</u>ffichage</button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitem" data-action="maximize">Agrandir / restaurer</button>
+          <button role="menuitem" data-action="fullscreen">Plein écran</button>
+          <hr>
+          <button role="menuitemradio" data-action="theme" data-theme="dark">🌙 Mode sombre</button>
+          <button role="menuitemradio" data-action="theme" data-theme="light">☀ Mode clair</button>
+          <button role="menuitem" data-action="background" id="miBackground">🖼 Changer le fond…</button>
+          <hr>
+          <button role="menuitemcheckbox" data-action="clicks" id="miClicks">🔊 Bruit de souris</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>S</u>kins</button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitem" data-action="skin" data-skin="blackstar"><i class="swatch" style="background:#ff2d55"></i>Black Star</button>
+          <button role="menuitem" data-action="skin" data-skin="violet"><i class="swatch" style="background:#b388ff"></i>Violet Night</button>
+          <button role="menuitem" data-action="skin" data-skin="cyber"><i class="swatch" style="background:#00e5ff"></i>Cyber Ice</button>
+          <button role="menuitem" data-action="skin" data-skin="silver"><i class="swatch" style="background:#c0c0c0"></i>Silver Chrome</button>
+          <button role="menuitem" data-action="skin" data-skin="jaune"><i class="swatch" style="background:#ffd21f"></i>Sunny Yellow</button>
+          <button role="menuitem" data-action="skin" data-skin="rose"><i class="swatch" style="background:#ff5fae"></i>Bubblegum Pink</button>
+          <button role="menuitem" data-action="skin" data-skin="marine"><i class="swatch" style="background:#2747b8"></i>Navy Night</button>
+          <button role="menuitem" data-action="skin" data-skin="bordeaux"><i class="swatch" style="background:#8c0f30"></i>Bordeaux Wine</button>
+          <hr>
+          <button role="menuitemradio" data-action="tone" data-tone="normal">🎨 Couleurs normales</button>
+          <button role="menuitemradio" data-action="tone" data-tone="pastel">🍬 Couleurs pastel</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>L</u>angues</button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitemradio" data-action="lang" data-lang="fr"><span class="flag">🇫🇷</span>Français</button>
+          <button role="menuitemradio" data-action="lang" data-lang="en"><span class="flag">🇬🇧</span>English</button>
+          <button role="menuitemradio" data-action="lang" data-lang="de"><span class="flag">🇩🇪</span>Deutsch</button>
+          <button role="menuitemradio" data-action="lang" data-lang="es"><span class="flag">🇪🇸</span>Español</button>
+        </div>
+      </div>
+      <div class="menu">
+        <button class="menu-btn" aria-haspopup="true" aria-expanded="false"><u>?</u></button>
+        <div class="menu-list" role="menu" hidden>
+          <button role="menuitem" data-action="guide" id="miGuide">📖 Mode d'emploi</button>
+          <button role="menuitem" data-action="moderation">🛡 Modération</button>
+          <button role="menuitem" data-action="about">À propos…</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="newsbar">
+      <div class="newsbar-label">NEWS</div>
+      <div class="newsbar-track"><span class="ticker" id="ticker"></span></div>
+    </div>
+
+    <div class="body">
+      <div class="group-photo" id="groupPhoto" hidden><img id="groupPhotoImg" alt="Photo du groupe"><span class="bg-credit" id="bgCredit" hidden></span></div>
+
+      <aside class="sidebar">
+        <div class="sidebar-title">NAVIGATION</div>
+        <div class="tabs" role="tablist" aria-label="Sections">
+          <button class="btn tab" role="tab" id="tab-accueil" data-tab="accueil" aria-controls="panel-accueil">Accueil</button>
+          <button class="btn tab" role="tab" id="tab-lecteur" data-tab="lecteur" aria-controls="panel-lecteur">Lecteur</button>
+          <button class="btn tab" role="tab" id="tab-livre-dor" data-tab="livre-dor" aria-controls="panel-livre-dor">Livre d'or</button>
+          <button class="btn tab" role="tab" id="tab-galerie" data-tab="galerie" aria-controls="panel-galerie">Galerie</button>
+          <button class="btn tab" role="tab" id="tab-archive" data-tab="archive" aria-controls="panel-archive">Archive</button>
+          <button class="btn tab" role="tab" id="tab-actu" data-tab="actu" aria-controls="panel-actu">Fil d'actu</button>
+          <button class="btn tab" role="tab" id="tab-chat" data-tab="chat" aria-controls="panel-chat">Chat</button>
+          <button class="btn tab" role="tab" id="tab-jeu" data-tab="jeu" aria-controls="panel-jeu">Jeu</button>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <!-- visites du site : visible seulement par la créatrice -->
+        <div class="counter" id="visitBox" hidden>
+          <div class="counter-title">Visites du site</div>
+          <div class="counter-num" id="visitCount">000</div>
+          <div><span id="visitorLabel">Visiteurs</span> <span id="visitorNo">0</span></div>
+          <div><span id="visitTodayLabel">Aujourd'hui</span> <span id="visitToday">0</span></div>
+        </div>
+      </aside>
+
+      <main class="main">
+
+        <!-- ACCUEIL -->
+        <section class="panel" id="panel-accueil" role="tabpanel" aria-labelledby="tab-accueil">
+          <div class="home">
+            <div class="hero">
+              <div class="hero-logos" id="heroLogos"></div>
+              <div class="hero-title-wrap">
+                <div class="splat splat-a" data-seed="7" aria-hidden="true"></div>
+                <div class="splat splat-b" data-seed="23" aria-hidden="true"></div>
+                <div class="splat splat-c" data-seed="61" aria-hidden="true"></div>
+                <h2 class="hero-title" aria-label="Tokio Hotel"><span class="ht-grit" aria-hidden="true"></span><span class="ht-ink" aria-hidden="true"><span class="ch worn" data-c="T" style="--i:0">T</span><span class="ch" data-c="o" style="--i:1">o</span><span class="ch worn" data-c="k" style="--i:2">k</span><span class="ch" data-c="i" style="--i:3">i</span><span class="ch worn" data-c="o" style="--i:4">o</span><span class="gap"> </span><span class="ch" data-c="H" style="--i:6">H</span><span class="ch worn" data-c="o" style="--i:7">o</span><span class="ch" data-c="t" style="--i:8">t</span><span class="ch" data-c="e" style="--i:9">e</span><span class="ch worn" data-c="l" style="--i:10">l</span></span></h2>
+                <span class="sparkle sp-1" aria-hidden="true">✦</span>
+                <span class="sparkle sp-2" aria-hidden="true">✧</span>
+                <span class="sparkle sp-3" aria-hidden="true">✦</span>
+              </div>
+              <div class="hero-sub">~ FAN CENTER ~ <span class="blink">_</span></div>
+            </div>
+            <div class="home-cards">
+              <div class="card">
+                <div class="card-label">PROCHAIN CONCERT</div>
+                <div class="card-big" id="concertWhen">[DATE] · [VILLE]</div>
+                <div class="card-small" id="concertVenue">[SALLE]</div>
+                <button type="button" class="card-edit" data-concert-edit><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path class="pen-line" d="M3 21h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M14.6 4.4l5 5L9.3 19.7l-5.6 1 1-5.6z" fill="currentColor"/><path d="M16.2 2.8a1.6 1.6 0 0 1 2.3 0l2.7 2.7a1.6 1.6 0 0 1 0 2.3l-1 1-5-5z" fill="currentColor" opacity=".7"/></svg><span class="card-edit-txt">modifier</span></button>
+              </div>
+              <div class="card">
+                <div class="card-label">COMPTE À REBOURS</div>
+                <div class="countdown" id="countdown" aria-live="off">[00] j  [00] h  [00] min</div>
+                <button type="button" class="card-edit" data-concert-edit><svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path class="pen-line" d="M3 21h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M14.6 4.4l5 5L9.3 19.7l-5.6 1 1-5.6z" fill="currentColor"/><path d="M16.2 2.8a1.6 1.6 0 0 1 2.3 0l2.7 2.7a1.6 1.6 0 0 1 0 2.3l-1 1-5-5z" fill="currentColor" opacity=".7"/></svg><span class="card-edit-txt">modifier</span></button>
+              </div>
+              <button class="btn btn-accent btn-launch" data-goto="lecteur">▶ Lancer le lecteur</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LECTEUR -->
+        <section class="panel" id="panel-lecteur" role="tabpanel" aria-labelledby="tab-lecteur" hidden>
+          <div class="player-layout">
+            <div class="player">
+              <div class="player-screen">
+                <div class="player-head">
+                  <span id="nowPlaying">PISTE 01</span><span id="playStatus">❚❚ PAUSE</span>
+                </div>
+                <div class="player-title" id="nowTitle">—</div>
+                <!-- version publique : la musique vient des clips officiels YouTube, affichés dans ce petit écran -->
+                <div class="player-tv" id="playerTv" hidden></div>
+                <div class="viz" id="viz" aria-hidden="true"></div>
+                <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Position dans la piste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="player-time"><span id="timeCur">0:00</span><span id="timeDur">0:00</span></div>
+              </div>
+              <div class="player-ctrls">
+                <button class="btn ctrl" id="btnPrev" aria-label="Piste précédente">⏮</button>
+                <button class="btn ctrl ctrl-play" id="btnPlay" aria-label="Lecture">►</button>
+                <button class="btn ctrl" id="btnNext" aria-label="Piste suivante">⏭</button>
+              </div>
+              <label class="volume">
+                <span>Volume</span>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+              </label>
+              <p class="player-note" id="playerNote" hidden></p>
+            </div>
+            <div class="playlist">
+              <div class="playlist-head">Playlist</div>
+              <div class="pl-search">
+                <input type="search" id="plSearch" class="pl-search-input" placeholder="🔍 Rechercher une musique…" aria-label="Rechercher une musique" autocomplete="off" spellcheck="false">
+              </div>
+              <ol class="playlist-list" id="playlist"></ol>
+              <p class="pl-empty" id="plEmpty" hidden>Aucune musique trouvée</p>
+            </div>
+          </div>
+          <div class="videos">
+            <div class="playlist-head">Vidéos</div>
+            <div class="video-row" id="videoRow"></div>
+            <div class="video-links" id="videoLinks"></div>
+          </div>
+          <audio id="audio" preload="metadata"></audio>
+        </section>
+
+        <!-- LIVRE D'OR -->
+        <section class="panel" id="panel-livre-dor" role="tabpanel" aria-labelledby="tab-livre-dor" hidden>
+          <div class="guest-layout">
+            <form class="guest-form" id="guestForm" novalidate>
+              <div class="hero-title-wrap title-section title-in-form">
+                <div class="splat splat-a" data-seed="19" aria-hidden="true"></div>
+                <div class="splat splat-b" data-seed="53" aria-hidden="true"></div>
+                <h2 class="hero-title" aria-label="Livre d'or"><span class="ht-grit" aria-hidden="true"></span><span class="ht-ink" aria-hidden="true"><span class="ch worn" data-c="L" style="--i:0">L</span><span class="ch" data-c="i" style="--i:1">i</span><span class="ch" data-c="v" style="--i:2">v</span><span class="ch worn" data-c="r" style="--i:3">r</span><span class="ch" data-c="e" style="--i:4">e</span><span class="gap"> </span><span class="ch" data-c="d" style="--i:6">d</span><span class="ch" data-c="'" style="--i:7">'</span><span class="ch" data-c="o" style="--i:8">o</span><span class="ch" data-c="r" style="--i:9">r</span></span></h2>
+                <span class="sparkle sp-1" aria-hidden="true">✦</span>
+                <span class="sparkle sp-2" aria-hidden="true">✧</span>
+                <span class="sparkle sp-3" aria-hidden="true">✦</span>
+              </div>
+              <label for="gPseudo">Pseudo</label>
+              <input id="gPseudo" class="input" maxlength="30" autocomplete="nickname">
+              <label for="gMsg">Ton message</label>
+              <textarea id="gMsg" class="input" maxlength="500" rows="5" required></textarea>
+              <div class="guest-hint" id="gHint" aria-live="polite"></div>
+              <button class="btn btn-accent" type="submit">✎ Signer</button>
+            </form>
+            <div class="guest-list" id="guestList" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- GALERIE -->
+        <section class="panel" id="panel-galerie" role="tabpanel" aria-labelledby="tab-galerie" hidden>
+          <div class="hero-title-wrap title-section">
+            <div class="splat splat-a" data-seed="11" aria-hidden="true"></div>
+            <div class="splat splat-b" data-seed="37" aria-hidden="true"></div>
+            <h2 class="hero-title" aria-label="Galerie"><span class="ht-grit" aria-hidden="true"></span><span class="ht-ink" aria-hidden="true"><span class="ch worn" data-c="G" style="--i:0">G</span><span class="ch" data-c="a" style="--i:1">a</span><span class="ch worn" data-c="l" style="--i:2">l</span><span class="ch" data-c="e" style="--i:3">e</span><span class="ch" data-c="r" style="--i:4">r</span><span class="ch worn" data-c="i" style="--i:5">i</span><span class="ch" data-c="e" style="--i:6">e</span></span></h2>
+            <span class="sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="sparkle sp-2" aria-hidden="true">✧</span>
+            <span class="sparkle sp-3" aria-hidden="true">✦</span>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </section>
+
+        <!-- ARCHIVE -->
+        <section class="panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" hidden>
+          <div class="hero-title-wrap title-section">
+            <div class="splat splat-a" data-seed="29" aria-hidden="true"></div>
+            <div class="splat splat-b" data-seed="71" aria-hidden="true"></div>
+            <h2 class="hero-title" aria-label="Archive"><span class="ht-grit" aria-hidden="true"></span><span class="ht-ink" aria-hidden="true"><span class="ch worn" data-c="A" style="--i:0">A</span><span class="ch" data-c="r" style="--i:1">r</span><span class="ch" data-c="c" style="--i:2">c</span><span class="ch worn" data-c="h" style="--i:3">h</span><span class="ch" data-c="i" style="--i:4">i</span><span class="ch" data-c="v" style="--i:5">v</span><span class="ch" data-c="e" style="--i:6">e</span></span></h2>
+            <span class="sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="sparkle sp-2" aria-hidden="true">✧</span>
+            <span class="sparkle sp-3" aria-hidden="true">✦</span>
+          </div>
+          <!-- les dossiers de l'Archive -->
+          <div class="folders" id="archiveFolders"></div>
+          <!-- un dossier ouvert : ses vidéos -->
+          <div class="folder-view" id="folderView" hidden>
+            <div class="folder-bar">
+              <button type="button" class="btn folder-back" id="folderBack">◄ Archive</button>
+              <span class="folder-path" id="folderPath"></span>
+            </div>
+            <div class="archive-grid" id="archiveGrid"></div>
+          </div>
+        </section>
+
+        <!-- FIL D'ACTU -->
+        <section class="panel" id="panel-actu" role="tabpanel" aria-labelledby="tab-actu" hidden>
+          <div class="hero-title-wrap title-section">
+            <div class="splat splat-a" data-seed="43" aria-hidden="true"></div>
+            <div class="splat splat-b" data-seed="89" aria-hidden="true"></div>
+            <h2 class="hero-title" aria-label="Fil d'actu"><span class="ht-grit" aria-hidden="true"></span><span class="ht-ink" aria-hidden="true"><span class="ch worn" data-c="F" style="--i:0">F</span><span class="ch" data-c="i" style="--i:1">i</span><span class="ch" data-c="l" style="--i:2">l</span><span class="gap"> </span><span class="ch" data-c="d" style="--i:4">d</span><span class="ch" data-c="'" style="--i:5">'</span><span class="ch worn" data-c="a" style="--i:6">a</span><span class="ch" data-c="c" style="--i:7">c</span><span class="ch" data-c="t" style="--i:8">t</span><span class="ch" data-c="u" style="--i:9">u</span></span></h2>
+            <span class="sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="sparkle sp-2" aria-hidden="true">✧</span>
+            <span class="sparkle sp-3" aria-hidden="true">✦</span>
+          </div>
+          <div class="feed-layout">
+            <!-- à gauche : tous les posts -->
+            <div class="feed-main">
+              <div class="feed-sorts" role="tablist" aria-label="Tri">
+                <button type="button" class="feed-sort" role="tab" data-sort="recent" aria-selected="true">🕒 Récents</button>
+                <button type="button" class="feed-sort" role="tab" data-sort="top" aria-selected="false">🔥 Tendances</button>
+                <button type="button" class="feed-bell" id="feedBell" aria-label="Activité" title="Activité">🔔<span class="bell-badge" id="bellBadge" hidden></span></button>
+              </div>
+              <!-- stories : bulles en haut du fil -->
+              <div class="story-bar" id="storyBar" aria-label="Stories"></div>
+              <div class="feed-list" id="feedList" aria-live="polite"></div>
+            </div>
+
+            <!-- à droite : fenêtre pour écrire, avec mon profil en haut -->
+            <aside class="feed-side">
+              <div class="side-win">
+                <div class="titlebar side-titlebar">
+                  <span class="titlebar-text" id="composeTitle">Nouveau post</span>
+                </div>
+                <form class="feed-compose" id="feedForm" novalidate>
+                  <div class="me-card">
+                    <div class="avatar-wrap">
+                      <button type="button" class="avatar avatar-btn me-avatar" id="feedAvatar" aria-haspopup="menu" aria-expanded="false" aria-label="Ma photo de profil">?</button>
+                      <div class="avatar-menu" id="avatarMenu" role="menu" hidden>
+                        <button type="button" role="menuitem" data-av="change">🖼 Changer la photo de profil</button>
+                        <button type="button" role="menuitem" data-av="remove">✕ Retirer la photo</button>
+                        <button type="button" role="menuitem" data-av="profile">👤 Voir mon profil</button>
+                      </div>
+                      <input type="file" id="avatarFile" accept="image/*" hidden>
+                    </div>
+                    <div class="me-id">
+                      <label class="sr-only" for="feedPseudo">Ton pseudo</label>
+                      <input id="feedPseudo" class="input me-name" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo">
+                      <div class="me-handle" id="meHandle">@</div>
+                      <div class="me-stats" id="meStats"></div>
+                    </div>
+                  </div>
+                  <p class="me-bio" id="meBio"></p>
+                  <button type="button" class="me-bio-edit" id="meBioEdit">✎ Modifier ma bio</button>
+                  <button type="button" class="me-account" id="meAccount" data-action="account">🔐 Se connecter</button>
+
+                  <!-- bouton rond « + » : ouvre l'écriture d'un post -->
+                  <div class="compose-start" id="composeStart">
+                    <button type="button" class="fab-plus" id="composeOpen" aria-expanded="false" aria-controls="composeBody" aria-label="Nouveau post">+</button>
+                    <span class="fab-label" id="composeOpenLabel">Nouveau post</span>
+                  </div>
+
+                  <div class="compose-body" id="composeBody" hidden>
+                    <div class="quote-preview" id="quotePreview" hidden></div>
+                    <label class="sr-only" for="feedText">Ton post</label>
+                    <textarea id="feedText" class="input" maxlength="280" rows="5" placeholder="Quoi de neuf ? Une pensée, une note… Identifie un fan avec @pseudo"></textarea>
+                    <div class="img-preview" id="imgPreview" hidden>
+                      <img id="imgPreviewImg" alt="">
+                      <video id="imgPreviewVid" muted playsinline loop hidden></video>
+                      <button type="button" class="img-remove" id="imgRemove" aria-label="Retirer l'image">✕</button>
+                    </div>
+                    <p class="img-note" id="imgNote" hidden>Pas d'images +18, de sang, de violence ou liées au suicide : chaque image ou GIF est vérifié par un modérateur avant d'être visible par tous.</p>
+                    <div class="compose-tools">
+                      <button type="button" class="tool-btn" id="toolEmoji" aria-haspopup="true" aria-expanded="false" aria-label="Emojis">😊</button>
+                      <button type="button" class="tool-btn" id="toolImage" aria-label="Ajouter une photo, un GIF ou une vidéo" title="Photo, GIF, vidéo ou edit">🖼🎬</button>
+                      <button type="button" class="tool-btn" id="toolLink" aria-label="Ajouter un lien">🔗</button>
+                      <input type="file" id="postImageFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>
+                      <span class="grow"></span>
+                      <span class="feed-count" id="feedCount">280</span>
+                    </div>
+                    <div class="emoji-panel" id="emojiPanel" hidden></div>
+                    <div class="feed-compose-foot">
+                      <button type="button" class="btn" id="composeCancel">Annuler</button>
+                      <button class="btn btn-accent" type="submit">✎ Poster</button>
+                    </div>
+                  </div>
+                  <span class="feed-hint" id="feedHint" aria-live="polite"></span>
+                  <p class="feed-mode" id="feedMode"></p>
+                </form>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- JEU (construit par js/game.js) -->
+        <section class="panel" id="panel-jeu" role="tabpanel" aria-labelledby="tab-jeu" hidden></section>
+
+        <!-- CHAT -->
+        <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+          <div class="chat">
+            <aside class="chat-side">
+              <button type="button" class="chat-req-btn" id="chatReqBtn" aria-expanded="false" aria-controls="chatReqView">
+                <span id="chatReqTitle">Demandes d'ami</span>
+                <span class="chat-unread" id="chatReqCount" hidden></span>
+              </button>
+              <div class="chat-section-title" id="chatFriendsTitle">Amis</div>
+              <div class="chat-friends" id="chatFriends"></div>
+            </aside>
+            <div class="chat-main">
+              <!-- demandes d'ami (s'ouvre avec le bouton à gauche) -->
+              <div class="chat-reqview" id="chatReqView" hidden>
+                <div class="chat-head"><span class="chat-head-name" id="chatReqViewTitle">Demandes d'ami</span></div>
+                <div class="chat-requests" id="chatRequests"></div>
+                <div class="chat-noreq" id="chatNoReq" hidden>
+                  <img src="assets/chat-aucune-demande.jpg" alt="" width="217" height="232">
+                  <p id="chatNoReqText">0 demande d'amis pour l'instant</p>
+                </div>
+              </div>
+              <div class="chat-empty" id="chatEmpty">
+                <div class="chat-empty-ico" aria-hidden="true">✉</div>
+                <p class="chat-empty-title" id="chatEmptyTitle">Ajoute des amis pour pouvoir discuter !</p>
+                <p class="chat-empty-text" id="chatEmptyText"></p>
+                <button type="button" class="btn btn-accent" id="chatGoFeed" data-goto="actu">✦ Fil d'actu</button>
+              </div>
+              <div class="chat-conv" id="chatConv" hidden>
+                <div class="chat-head" id="chatHead"></div>
+                <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+                <form class="chat-form" id="chatForm" novalidate>
+                  <label class="sr-only" for="chatText">Message</label>
+                  <div class="chat-rec" id="chatRec" hidden>
+                    <span class="rec-dot" aria-hidden="true"></span>
+                    <span class="rec-time" id="chatRecTime">0:00</span>
+                    <span class="rec-hint" id="chatRecHint"></span>
+                    <button type="button" class="chat-rec-cancel" id="chatRecCancel" aria-label="Annuler">✕</button>
+                  </div>
+                  <textarea id="chatText" class="input" rows="1" maxlength="500"></textarea>
+                  <button type="button" class="chat-mic" id="chatMic" aria-label="Message vocal" title="Message vocal">
+                    <svg class="mic-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg class="send-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="submit" class="btn btn-accent" id="chatSend">Envoyer</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <div class="statusbar">
+      <span id="statusText">Prêt</span><span class="sep">|</span><span><span id="skinLabel">Skin :</span> <span id="skinName">Black Star</span></span>
+      <span class="grow"></span><span class="hide-sm">Optimisé pour 1024×768</span>
+    </div>
+  </div>
+
+  <span class="star" style="left:900px;top:90px;font-size:18px" aria-hidden="true">✦</span>
+  <span class="star" style="left:1150px;top:210px;font-size:12px;animation-delay:.8s" aria-hidden="true">✦</span>
+  <span class="star" style="left:760px;top:520px;font-size:14px;animation-delay:1.5s" aria-hidden="true">✦</span>
+  <span class="star" style="left:1080px;top:610px;font-size:20px;animation-delay:.3s" aria-hidden="true">✦</span>
+</div>
+
+<!-- NOTIFICATIONS (nouveaux messages) -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- MENU DÉMARRER -->
+<div class="startmenu" id="startMenu" hidden>
+  <div class="startmenu-side" aria-hidden="true">TH Fan Center</div>
+  <div class="startmenu-items">
+    <button data-action="tab" data-tab="accueil">★ Accueil</button>
+    <button data-action="tab" data-tab="lecteur">♫ Lecteur</button>
+    <button data-action="tab" data-tab="livre-dor">✎ Livre d'or</button>
+    <button data-action="tab" data-tab="galerie">▣ Galerie</button>
+    <button data-action="tab" data-tab="archive">▶ Archive</button>
+    <button data-action="tab" data-tab="actu">✦ Fil d'actu</button>
+    <button data-action="tab" data-tab="chat">✉ Chat</button>
+    <button data-action="tab" data-tab="jeu">🎮 Jeu</button>
+    <hr>
+    <button data-action="account" id="smAccount">👤 Mon compte</button>
+    <button data-action="background" id="smBackground">🖼 Changer le fond</button>
+    <button data-action="guide" id="smGuide">📖 Mode d'emploi</button>
+    <button data-action="about">? À propos</button>
+  </div>
+</div>
+
+<!-- BARRE DES TÂCHES -->
+<div class="taskbar">
+  <button class="btn start-btn" id="startBtn" aria-haspopup="true" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 22 12 18.3 5.8 22l1.7-7.9L2 9.3l7.1-.4z"/></svg>démarrer
+  </button>
+  <button class="btn task-item" id="taskItem"><span class="accent-text" aria-hidden="true">★</span>TH Fan Center v2.0</button>
+  <span class="grow"></span>
+  <div class="tray"><span class="accent-text" aria-hidden="true">♫</span><span id="clock">00:00</span></div>
+</div>
+
+</div><!-- /stage -->
+
+<!-- Filtre : bords griffés du titre -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- remplace le rouge de la photo de fond par la couleur du skin (noir, blanc et gris ne changent pas) -->
+  <filter id="skin-recolor" color-interpolation-filters="sRGB">
+    <feColorMatrix id="skinMatrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+  </filter>
+  <filter id="ht-rough" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lightbox-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="lbTitle">Photo</span>
+      <button class="btn tb-btn" id="lbPrev" aria-label="Photo précédente">◀</button>
+      <button class="btn tb-btn" id="lbNext" aria-label="Photo suivante">▶</button>
+      <button class="btn tb-btn tb-close" id="lbClose" aria-label="Fermer">✕</button>
+    </div>
+    <img id="lbImg" alt="">
+    <p class="lb-credit" id="lbCredit" hidden></p>
+  </div>
+</div>
+
+<!-- PROFIL D'UN FAN -->
+<div class="lightbox" id="profileDlg" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="lightbox-win dialog profile-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="profileTitle">Profil</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="profile-body">
+      <!-- page de profil : un mélange de TikTok (compteurs, grille de posts) et de Roblox (bannière, badges, amis) -->
+      <div class="profile-banner" id="profileBanner"><span aria-hidden="true">✦</span><span aria-hidden="true">✧</span><span aria-hidden="true">✦</span><span aria-hidden="true">✧</span><span aria-hidden="true">✦</span>
+        <div class="pb-actions" id="pbActions" hidden>
+          <button type="button" class="pb-btn" id="pbChange">🖼 Changer la bannière</button>
+          <button type="button" class="pb-btn" id="pbRemove" aria-label="Retirer la bannière">✕</button>
+        </div>
+        <input type="file" id="bannerFile" accept="image/*" hidden>
+      </div>
+      <div class="profile-head">
+        <div class="profile-pic" id="profilePic"></div>
+        <div class="profile-id">
+          <div class="profile-name" id="profileName"></div>
+          <div class="profile-handle" id="profileHandle"></div>
+          <div class="profile-creator" id="profileCreator" hidden>Créatrice de cette application</div>
+          <div class="profile-since" id="profileSince"></div>
+          <div class="profile-stats" id="profileStats"></div>
+        </div>
+      </div>
+      <div class="profile-social" id="profileSocial"></div>
+      <div class="profile-actions" id="profileActions" hidden>
+        <button type="button" class="btn btn-accent" id="profFollow">S'abonner</button>
+        <button type="button" class="btn" id="profFriend">Ajouter en ami</button>
+        <button type="button" class="btn" id="profFriend2" hidden>Refuser</button>
+        <span class="prof-friend-chip" id="profFriendChip" hidden>✓ Ami</span>
+        <button type="button" class="btn" id="profMsg" hidden>✉ Écrire</button>
+        <button type="button" class="btn prof-unfriend" id="profUnfriend" hidden>✕ Supprimer cet ami</button>
+        <button type="button" class="btn prof-block" id="profBlock">Bloquer</button>
+        <button type="button" class="btn prof-ban" id="profBan" hidden>⛔ Bannir</button>
+      </div>
+      <p class="profile-bio" id="profileBio"></p>
+      <!-- stories « à la une » (comme sur TikTok / Instagram) -->
+      <section class="profile-sec" id="profileHlSec" hidden>
+        <div class="profile-sec-title" id="profileHlTitle">À la une</div>
+        <div class="profile-hls" id="profileHls"></div>
+      </section>
+      <div class="profile-edit" id="profileEdit" hidden>
+        <label for="profileBioInput">Ma bio</label>
+        <textarea id="profileBioInput" class="input" maxlength="300" rows="3" placeholder="Parle un peu de toi…"></textarea>
+        <div class="profile-edit-foot">
+          <button type="button" class="btn" id="profilePhotoBtn">🖼 Changer la photo de profil</button>
+          <span class="profile-hint" id="profileHint" aria-live="polite"></span>
+          <button type="button" class="btn btn-accent" id="profileSave">Enregistrer</button>
+        </div>
+      </div>
+      <section class="profile-sec">
+        <div class="profile-sec-title" id="profileBadgesTitle">Badges</div>
+        <div class="profile-badges" id="profileBadges"></div>
+      </section>
+      <section class="profile-sec" id="profileFriendsSec">
+        <div class="profile-sec-title"><span id="profileFriendsTitle">Amis</span> <span class="profile-sec-count" id="profileFriendsCount"></span></div>
+        <div class="profile-friends" id="profileFriends"></div>
+      </section>
+      <div class="profile-tabs" role="tablist">
+        <button type="button" role="tab" class="ptab" data-ptab="posts" id="ptabPosts" aria-selected="true">▦ Posts</button>
+        <button type="button" role="tab" class="ptab" data-ptab="reposts" id="ptabReposts" aria-selected="false">⟲ Republications</button>
+        <button type="button" role="tab" class="ptab" data-ptab="favs" id="ptabFavs" aria-selected="false" hidden>★ Favoris</button>
+      </div>
+      <div class="profile-grid" id="profilePosts" data-ppanel="posts"></div>
+      <div class="profile-posts" id="profileReposts" data-ppanel="reposts" hidden></div>
+      <div class="profile-posts" id="profileFavs" data-ppanel="favs" hidden></div>
+      <!-- se connecter à son compte sur un autre appareil (téléphone, iPad, ordinateur) -->
+      <div class="profile-login" id="profileLogin" hidden>
+        <button type="button" class="btn btn-accent prof-account" id="profAccount" data-action="account">🔐 Mon compte : identifiant et mot de passe</button>
+        <div class="profile-posts-title" id="loginTitle">Mon compte sur mes autres appareils</div>
+        <p class="profile-login-info" id="loginInfo">Ton code de connexion te permet de retrouver ton profil (posts, amis, badge…) sur ton téléphone, ta tablette ou un autre ordinateur. Ne le donne à personne : c'est ton mot de passe.</p>
+        <div class="mod-login-row">
+          <input id="loginCode" class="input" type="password" readonly aria-label="Mon code de connexion">
+          <button type="button" class="btn" id="loginShow">Afficher</button>
+          <button type="button" class="btn" id="loginCopy">Copier</button>
+        </div>
+        <label for="loginInput" id="loginInputLabel">Déjà un compte ? Colle ici le code de ton autre appareil :</label>
+        <div class="mod-login-row">
+          <input id="loginInput" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="ex. 3f2a…">
+          <button type="button" class="btn btn-accent" id="loginGo">Me connecter</button>
+        </div>
+        <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="profile-legal" id="profileLegal" hidden>
+        <a href="conditions.html" target="_blank" rel="noopener" id="profTermsLink">Conditions d'utilisation</a> ·
+        <a href="confidentialite.html" target="_blank" rel="noopener" id="profPrivacyLink">Confidentialité</a> ·
+        <button type="button" class="link-danger" id="profErase">Supprimer toutes mes données</button>
+      </div>
+    </div>
+    <!-- en bas à gauche de mon profil : bouton rond « + » pour écrire un post -->
+    <div class="profile-foot" id="profileFoot" hidden>
+      <button type="button" class="fab-plus fab-small" id="profilePlus" aria-label="Nouveau post">+</button>
+      <span class="fab-label" id="profilePlusLabel">Nouveau post</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODÉRATION (réservée à l'admin du site) -->
+<div class="lightbox" id="modDlg" hidden role="dialog" aria-modal="true" aria-labelledby="modTitle">
+  <div class="lightbox-win dialog mod-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="modTitle">Modération</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="profile-body">
+      <form class="mod-login" id="modLogin">
+        <label for="modKey" id="modKeyLabel">Clé de modération (affichée dans le Terminal au lancement du serveur)</label>
+        <div class="mod-login-row">
+          <input id="modKey" class="input" type="password" autocomplete="off">
+          <button type="submit" class="btn btn-accent" id="modGo">OK</button>
+        </div>
+      </form>
+      <button type="button" class="btn mod-creator" id="modCreator" hidden>Je suis la créatrice (badge vérifié)</button>
+      <p class="profile-hint" id="modHint" aria-live="polite"></p>
+      <div class="profile-posts" id="modList"></div>
+      <div class="mod-bans" id="modBans" hidden>
+        <div class="profile-posts-title" id="modBansTitle">⛔ Comptes bannis</div>
+        <div id="modBansList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MON PROCHAIN CONCERT : chaque fan met sa date, sa ville et sa salle (enregistré seulement sur son appareil) -->
+<div class="lightbox" id="concertDlg" hidden role="dialog" aria-modal="true" aria-labelledby="concertTitle">
+  <div class="lightbox-win dialog">
+    <div class="titlebar">
+      <span class="titlebar-text" id="concertTitle">Mon prochain concert</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <form class="dialog-body concert-form" id="concertForm">
+      <label for="concertDate" id="concertDateLbl">Date et heure</label>
+      <input id="concertDate" class="input" type="datetime-local" required>
+      <label for="concertCity" id="concertCityLbl">Ville</label>
+      <input id="concertCity" class="input" type="text" maxlength="40" placeholder="Paris">
+      <label for="concertHall" id="concertHallLbl">Salle</label>
+      <input id="concertHall" class="input" type="text" maxlength="60" placeholder="Accor Arena">
+      <p class="concert-private" id="concertPrivate">🔒 Visible seulement par toi, sur cet appareil.</p>
+      <div class="profile-actions">
+        <button type="submit" class="btn btn-accent" id="concertSave">Enregistrer</button>
+        <button type="button" class="btn" id="concertClear">Effacer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FOND D'ÉCRAN : chacun choisit son fond (photo du groupe, sa propre photo ou fond uni) -->
+<div class="lightbox" id="bgDlg" hidden role="dialog" aria-modal="true" aria-labelledby="bgTitle">
+  <div class="lightbox-win dialog bg-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="bgTitle">Changer le fond</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-body bg-body">
+      <p class="bg-info" id="bgInfo">Choisis le fond de ton Fan Center. Il ne change que pour toi, sur cet appareil.</p>
+      <div class="bg-grid" id="bgGrid"></div>
+      <input type="file" id="bgFile" accept="image/*" hidden>
+      <p class="login-msg" id="bgMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODE D'EMPLOI : étapes pour apprendre à utiliser le site (texte dans js/guide.js) -->
+<div class="lightbox" id="guideDlg" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="lightbox-win dialog guide-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="guideTitle">📖 Mode d'emploi</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="guide-body">
+      <div class="guide-card">
+        <div class="guide-ico" id="guideIco" aria-hidden="true"></div>
+        <p class="guide-count" id="guideCount"></p>
+        <h3 class="guide-step-title" id="guideStepTitle"></h3>
+        <ul class="guide-text" id="guideText"></ul>
+        <button type="button" class="btn guide-go" id="guideGo">Aller voir</button>
+      </div>
+      <div class="guide-dots" id="guideDots"></div>
+      <div class="guide-nav">
+        <button type="button" class="btn" id="guidePrev">◀ Précédent</button>
+        <button type="button" class="btn btn-accent" id="guideNext">Suivant ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITÉ : réponses, mentions, citations, reposts (panneau qui glisse depuis la droite) -->
+<div class="lightbox side-panel" id="activityDlg" hidden role="dialog" aria-modal="true" aria-labelledby="activityTitle">
+  <div class="lightbox-win dialog side-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="activityTitle">🔔 Activité</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="side-body" id="activityList"></div>
+  </div>
+</div>
+
+<!-- STORIES : création -->
+<div class="lightbox" id="storyNewDlg" hidden role="dialog" aria-modal="true" aria-labelledby="storyNewTitle">
+  <div class="lightbox-win dialog story-new-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="storyNewTitle">Nouvelle story</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-body story-new">
+      <div class="story-new-preview" id="storyNewPreview" data-bg="pink">
+        <img id="storyNewImg" alt="" hidden>
+        <video id="storyNewVid" muted playsinline loop hidden></video>
+        <textarea id="storyNewText" maxlength="200" placeholder="Écris ta story…"></textarea>
+      </div>
+      <div class="story-new-bgs" id="storyNewBgs"></div>
+      <div class="story-new-actions">
+        <button type="button" class="btn" id="storyNewMedia">📷 Photo / vidéo</button>
+        <input type="file" id="storyNewFile" accept="image/*,video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm" hidden>
+        <button type="button" class="btn btn-accent" id="storyNewGo">Publier ma story</button>
+      </div>
+      <p class="story-new-note" id="storyNewNote">Ta story reste 24 h en haut du fil. Les photos et vidéos sont vérifiées par la modération avant d'être visibles par tous.</p>
+      <p class="login-msg" id="storyNewMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<!-- STORIES À LA UNE : création -->
+<div class="lightbox" id="hlNewDlg" hidden role="dialog" aria-modal="true" aria-labelledby="hlNewTitle">
+  <div class="lightbox-win dialog hl-new-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="hlNewTitle">Nouvelle story à la une</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-body hl-new">
+      <label for="hlNewName" id="hlNewNameLbl">Nom</label>
+      <input id="hlNewName" class="input" maxlength="20" placeholder="Concerts, Bill, 2007…">
+      <p class="hl-new-info" id="hlNewInfo">Choisis les stories à garder sur ton profil :</p>
+      <div class="hl-grid" id="hlGrid"></div>
+      <p class="login-msg" id="hlMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-accent" id="hlNewGo">Ajouter à la une</button>
+    </div>
+  </div>
+</div>
+
+<!-- STORIES : lecture plein écran -->
+<div class="story-view" id="storyView" hidden role="dialog" aria-modal="true" aria-label="Story">
+  <div class="sv-bars" id="svBars"></div>
+  <div class="sv-head">
+    <span class="sv-av" id="svAv"></span>
+    <span class="sv-name" id="svName"></span>
+    <span class="sv-when" id="svWhen"></span>
+    <button type="button" class="sv-close" id="svClose" aria-label="Fermer">✕</button>
+  </div>
+  <div class="sv-stage" id="svStage"></div>
+  <button type="button" class="sv-nav sv-prev" id="svPrev" aria-label="Précédente"></button>
+  <button type="button" class="sv-nav sv-next" id="svNext" aria-label="Suivante"></button>
+</div>
+
+<!-- menu « ⋯ » des posts -->
+<div class="post-more-menu" id="postMoreMenu" hidden role="menu"></div>
+
+<!-- MON COMPTE : identifiant + mot de passe pour se reconnecter sur n'importe quel appareil -->
+<div class="lightbox" id="authDlg" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="lightbox-win dialog auth-win">
+    <div class="titlebar">
+      <span class="titlebar-text" id="authTitle">Mon compte</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-body auth">
+      <p class="auth-status" id="authStatus"></p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" class="auth-tab" data-auth="login" id="authTabLogin">Se connecter</button>
+        <button type="button" role="tab" class="auth-tab" data-auth="register" id="authTabRegister">Créer mes identifiants</button>
+        <button type="button" role="tab" class="auth-tab" data-auth="password" id="authTabPassword">Mot de passe</button>
+      </div>
+      <form class="auth-form" id="authLogin" data-auth-form="login" novalidate>
+        <p class="auth-info" id="authLoginInfo"></p>
+        <label for="authLoginUser" class="auth-lbl-user">Identifiant</label>
+        <input id="authLoginUser" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+        <label for="authLoginPass" class="auth-lbl-pass">Mot de passe</label>
+        <input id="authLoginPass" class="input" type="password" autocomplete="current-password" maxlength="100">
+        <button type="submit" class="btn btn-accent" id="authLoginGo">Se connecter</button>
+      </form>
+      <form class="auth-form" id="authRegister" data-auth-form="register" novalidate hidden>
+        <p class="auth-info" id="authRegInfo"></p>
+        <label for="authRegUser" class="auth-lbl-user">Identifiant</label>
+        <input id="authRegUser" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+        <small class="auth-rule" id="authUserRule"></small>
+        <label for="authRegPass" class="auth-lbl-pass">Mot de passe</label>
+        <input id="authRegPass" class="input" type="password" autocomplete="new-password" maxlength="100">
+        <label for="authRegPass2" class="auth-lbl-pass2">Confirme le mot de passe</label>
+        <input id="authRegPass2" class="input" type="password" autocomplete="new-password" maxlength="100">
+        <small class="auth-rule" id="authPassRule"></small>
+        <button type="submit" class="btn btn-accent" id="authRegGo">Créer mes identifiants</button>
+      </form>
+      <form class="auth-form" id="authPassword" data-auth-form="password" novalidate hidden>
+        <label for="authOldPass" id="authOldLbl">Mot de passe actuel</label>
+        <input id="authOldPass" class="input" type="password" autocomplete="current-password" maxlength="100">
+        <label for="authNewPass" id="authNewLbl">Nouveau mot de passe</label>
+        <input id="authNewPass" class="input" type="password" autocomplete="new-password" maxlength="100">
+        <label for="authNewPass2" class="auth-lbl-pass2">Confirme le mot de passe</label>
+        <input id="authNewPass2" class="input" type="password" autocomplete="new-password" maxlength="100">
+        <button type="submit" class="btn btn-accent" id="authPassGo">Changer mon mot de passe</button>
+      </form>
+      <p class="login-msg" id="authMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="btn auth-logout" id="authLogout">Se déconnecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONDITIONS D'UTILISATION : à accepter avant d'utiliser le fil d'actu et le chat (exigé par les stores) -->
+<div class="lightbox" id="termsDlg" hidden role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="lightbox-win dialog">
+    <div class="titlebar">
+      <span class="titlebar-text" id="termsTitle">Règles de la communauté</span>
+    </div>
+    <div class="dialog-body terms-body">
+      <p id="termsIntro">Avant de poster ou de discuter, tu dois accepter les règles :</p>
+      <ul id="termsList">
+        <li>Aucun contenu violent, sexuel, haineux, de harcèlement ou dangereux (sang, suicide, +18…).</li>
+        <li>Aucune tolérance : les contenus signalés sont vérifiés et supprimés, et leurs auteurs peuvent être bannis.</li>
+        <li>Tu peux signaler un post (⚑) et bloquer n'importe quel fan depuis son profil.</li>
+      </ul>
+      <p class="terms-links"><a href="conditions.html" target="_blank" rel="noopener" id="termsRead">Lire les conditions d'utilisation</a> · <a href="confidentialite.html" target="_blank" rel="noopener" id="termsPrivacy">Confidentialité</a></p>
+      <div class="profile-actions">
+        <button type="button" class="btn btn-accent" id="termsAccept">J'accepte</button>
+        <button type="button" class="btn" id="termsRefuse">Refuser</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOÎTE À PROPOS -->
+<div class="lightbox" id="about" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="lightbox-win dialog">
+    <div class="titlebar">
+      <span class="titlebar-text" id="aboutTitle">À propos du Fan Center</span>
+      <button class="btn tb-btn tb-close" data-close aria-label="Fermer">✕</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>Tokio Hotel Fan Center v2.0</strong> — édition 2007.</p>
+      <p id="aboutUnofficial">Site de fan non officiel, sans lien avec le groupe ni son label.</p>
+      <p class="about-links">
+        <a href="conditions.html" target="_blank" rel="noopener" id="aboutTerms">Conditions d'utilisation</a> ·
+        <a href="confidentialite.html" target="_blank" rel="noopener" id="aboutPrivacy">Confidentialité</a>
+        <span id="aboutContactWrap"> · <span id="aboutContactLabel">Contact</span> : <a id="aboutContact" href="#"></a></span>
+      </p>
+      <button class="btn btn-accent" data-close>OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js?v=139"></script>
+<script src="js/i18n.js?v=139"></script>
+<script src="js/app.js?v=139"></script>
+<script src="js/game.js?v=139"></script>
+<script src="js/guide.js?v=139"></script>
+<script>
+  // application : le service worker ne marche qu'avec http(s) (pas en ouvrant le fichier directement)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

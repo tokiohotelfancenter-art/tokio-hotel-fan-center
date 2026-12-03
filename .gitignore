@@ -1,0 +1,24 @@
+# ==========================================================
+# Ce qui ne va JAMAIS sur GitHub
+# ==========================================================
+# musiques (droits d'auteur)
+assets/musique/*
+!assets/musique/.gitkeep
+# données réelles du site : comptes, mots de passe, posts, messages, clé admin…
+data/
+# photos privées
+assets/galerie/prive/
+# photos du groupe qui ne sont pas sous licence libre (gardées seulement sur l'ordinateur)
+assets/galerie/photo-*.jpg
+assets/galerie/images.jpeg
+assets/galerie/728bedbd2f7a93e0a1293885343c697b.jpg
+assets/fond-groupe.jpeg
+assets/fond-monsun.jpg
+assets/chat-aucune-demande.jpg
+# fichiers temporaires / système
+url
+_t.html
+*.log
+.DS_Store
+node_modules/
+.env

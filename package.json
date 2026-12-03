@@ -1,0 +1,9 @@
+{
+  "name": "tokio-hotel-fan-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tokio Hotel Fan Center (application de fans non officielle)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
